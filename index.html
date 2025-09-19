@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wildlife Homepage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 200px);
+      grid-gap: 20px;
+    }
+    .box {
+      background: #ddd;
+      border: 2px solid #aaa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      height: 150px;
+      font-size: 18px;
+      text-align: center;
+      transition: background 0.3s;
+      text-decoration: none;
+      color: black;
+    }
+    .box:hover {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="wolvenroedels.jpg" target="_blank" class="box">Image</a>
+    <a href="red-deer.html" class="box">Red Deer Heatmap</a>
+    <a href="wolf.html" class="box">Wolf Heatmap</a>
+    <a href="future1.html" class="box">Future Page 1</a>
+    <a href="future2.html" class="box">Future Page 2</a>
+  </div>
+</body>
+</html>

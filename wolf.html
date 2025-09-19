@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Wolf Heatmap</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>#map { height: 100vh; width: 100%; }</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+<script>
+  const map = L.map('map').setView([52.1, 5.8], 10);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'ESRI Satellite'
+  }).addTo(map);
+
+  const wolfData = [
+  [52.393421, 5.950878],
+  [52.345880, 5.917688],
+  [52.359551, 5.907731],
+  [52.332531, 5.883902],
+  [52.323605, 5.978842],
+  [52.309862, 5.996188],
+  [52.305247, 5.987290],
+  [52.353985, 5.963261],
+  [52.351232, 5.971717],
+  [52.352491, 5.990000],
+  [52.351807, 5.973738],
+  [52.244920, 5.642281],
+  [52.218264, 5.702376],
+  [52.188041, 5.776828],
+  [52.187620, 5.857468],
+  [52.157240, 5.944938],
+  [52.127749, 6.029417],
+  [52.225244, 5.982618],
+  [52.202627, 5.553593],
+  [52.117169, 5.878732],
+  [52.087250, 5.776033],
+  [52.003876, 5.853055],
+  [52.024916, 5.966874],
+  [52.010261, 6.021402],
+  [52.020679, 5.368189],
+  [52.014598, 5.399992],
+  [52.015716, 5.445598],
+  [52.391101, 5.990440],
+  [52.446850, 6.009131]];
+
+  const gradient = {0:'blue',0.4:'cyan',0.6:'lime',0.8:'yellow',1:'red'};
+  const wolfLayer = L.heatLayer(wolfData.map(p => [...p, 32]), {radius:25, blur:25, maxZoom:17, gradient});
+  wolfLayer.addTo(map);
+</script>
+</body>
+</html>
